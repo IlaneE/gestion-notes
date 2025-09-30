@@ -20,27 +20,14 @@ class NoteModel {
      * @return bool
      */
     public function create($title, $content) {
-        error_log('DEBUG: NoteModel::create() appelée avec title="' . $title . '"');
-        
         try {
             $sql = "INSERT INTO notes (title, content) VALUES (:title, :content)";
             $stmt = $this->db->prepare($sql);
             $stmt->bindParam(':title', $title, PDO::PARAM_STR);
             $stmt->bindParam(':content', $content, PDO::PARAM_STR);
             
-            error_log('DEBUG: Exécution de la requête SQL...');
-            $result = $stmt->execute();
-            
-            error_log('DEBUG: Résultat de execute(): ' . ($result ? 'true' : 'false'));
-            
-            if ($result) {
-                $lastId = $this->db->lastInsertId();
-                error_log('DEBUG: Note créée avec ID: ' . $lastId);
-            }
-            
-            return $result;
+            return $stmt->execute();
         } catch (PDOException $e) {
-            error_log('DEBUG: Erreur PDO lors de la création de la note: ' . $e->getMessage());
             error_log('Erreur lors de la création de la note: ' . $e->getMessage());
             return false;
         }

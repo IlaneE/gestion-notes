@@ -16,7 +16,7 @@ require_once __DIR__ . '/controllers/noteController.php';
 require_once __DIR__ . '/models/noteModel.php';
 
 // Récupération de l'action demandée
-$action = $_GET['action'] ?? 'index';
+$action = $_GET['action'] ?? $_POST['action'] ?? 'index';
 $id = intval($_GET['id'] ?? 0);
 
 // Instanciation du contrôleur
