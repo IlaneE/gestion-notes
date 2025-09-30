@@ -49,7 +49,7 @@ class NoteController {
             
             // Création de la note
             if ($this->noteModel->create($title, $content)) {
-                $this->redirectWithMessage('index.php', 'Note créée avec succès !', 'success');
+                $this->redirectWithMessage('/', 'Note créée avec succès !', 'success');
             } else {
                 $error = 'Erreur lors de la création de la note.';
                 include __DIR__ . '/../views/form.php';
@@ -64,7 +64,7 @@ class NoteController {
         $note = $this->noteModel->getById($id);
         
         if (!$note) {
-            $this->redirectWithMessage('index.php', 'Note introuvable.', 'error');
+            $this->redirectWithMessage('/', 'Note introuvable.', 'error');
             return;
         }
         
@@ -82,7 +82,7 @@ class NoteController {
             
             // Validation
             if ($id <= 0) {
-                $this->redirectWithMessage('index.php', 'ID invalide.', 'error');
+                $this->redirectWithMessage('/', 'ID invalide.', 'error');
                 return;
             }
             
@@ -102,7 +102,7 @@ class NoteController {
             
             // Mise à jour de la note
             if ($this->noteModel->update($id, $title, $content)) {
-                $this->redirectWithMessage('index.php', 'Note mise à jour avec succès !', 'success');
+                $this->redirectWithMessage('/', 'Note mise à jour avec succès !', 'success');
             } else {
                 $note = $this->noteModel->getById($id);
                 $error = 'Erreur lors de la mise à jour de la note.';
@@ -116,9 +116,9 @@ class NoteController {
      */
     public function delete($id) {
         if ($this->noteModel->delete($id)) {
-            $this->redirectWithMessage('index.php', 'Note supprimée avec succès !', 'success');
+            $this->redirectWithMessage('/', 'Note supprimée avec succès !', 'success');
         } else {
-            $this->redirectWithMessage('index.php', 'Erreur lors de la suppression de la note.', 'error');
+            $this->redirectWithMessage('/', 'Erreur lors de la suppression de la note.', 'error');
         }
     }
     
@@ -144,6 +144,13 @@ class NoteController {
         session_start();
         $_SESSION['flash_message'] = $message;
         $_SESSION['flash_type'] = $type;
+        
+        // Convertir les URLs simples pour le serveur PHP intégré
+        if ($url === '/') {
+            $url = 'index.php';
+        } elseif (!str_starts_with($url, 'http') && !str_starts_with($url, 'index.php')) {
+            $url = 'index.php?route=' . ltrim($url, '/');
+        }
         
         header('Location: ' . $url);
         exit;

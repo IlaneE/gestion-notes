@@ -14,7 +14,7 @@
             <a class="navbar-brand" href="index.php">📝 Gestionnaire de Notes</a>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="index.php">Toutes les notes</a>
-                <a class="nav-link" href="index.php?action=create">Nouvelle note</a>
+                <a class="nav-link" href="index.php?route=create">Nouvelle note</a>
             </div>
         </div>
     </nav>

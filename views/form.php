@@ -7,11 +7,9 @@
             <div class="card-body">
                 <h2 class="card-title"><?php echo isset($note) ? 'Modifier la note' : 'Créer une nouvelle note'; ?></h2>
                 <form method="POST" action="index.php">
+                    <input type="hidden" name="route" value="<?php echo isset($note) ? 'update' : 'store'; ?>">
                     <?php if (isset($note)): ?>
-                        <input type="hidden" name="action" value="update">
                         <input type="hidden" name="id" value="<?php echo htmlspecialchars($note['id']); ?>">
-                    <?php else: ?>
-                        <input type="hidden" name="action" value="store">
                     <?php endif; ?>
                     
                     <div class="mb-3">

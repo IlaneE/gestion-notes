@@ -1,7 +1,7 @@
 <?php
 /**
  * Point d'entrée principal de l'application
- * Gestionnaire de Notes - PHP Procédural avec PDO
+ * Gestionnaire de Notes - PHP avec Router MVC
  */
 
 // Gestion des erreurs
@@ -11,16 +11,8 @@ ini_set('display_errors', 1);
 // Démarrage de session pour les messages flash
 session_start();
 
-// Inclusion du contrôleur et du modèle
-require_once __DIR__ . '/controllers/noteController.php';
-require_once __DIR__ . '/models/noteModel.php';
-
-// Récupération de l'action demandée
-$action = $_GET['action'] ?? $_POST['action'] ?? 'index';
-$id = intval($_GET['id'] ?? 0);
-
-// Instanciation du contrôleur
-$noteController = new NoteController();
+// Inclusion du router
+require_once __DIR__ . '/router.php';
 
 // Gestion des messages flash
 function displayFlashMessage() {
@@ -46,56 +38,19 @@ function displayFlashMessage() {
     }
 }
 
-// Routage des actions
+// Initialiser et lancer le router
 try {
-    switch ($action) {
-        case 'index':
-        default:
-            $notes = (new NoteModel())->getAll();
-            include __DIR__ . '/views/notes.php';
-            break;
-            
-        case 'create':
-            include __DIR__ . '/views/form.php';
-            break;
-            
-        case 'store':
-            $noteController->store();
-            break;
-            
-        case 'edit':
-            if ($id > 0) {
-                $noteController->edit($id);
-            } else {
-                header('Location: index.php');
-                exit;
-            }
-            break;
-            
-        case 'update':
-            $noteController->update();
-            break;
-            
-        case 'delete':
-            if ($id > 0) {
-                $noteController->delete($id);
-            } else {
-                header('Location: index.php');
-                exit;
-            }
-            break;
-            
-        case 'search':
-            $noteController->search();
-            break;
-    }
+    $router = new Router();
+    $router->dispatch();
     
 } catch (Exception $e) {
-    // Gestion des erreurs
+    // Gestion des erreurs globales
     error_log('Erreur dans l\'application: ' . $e->getMessage());
     $_SESSION['flash_message'] = 'Une erreur est survenue. Veuillez réessayer.';
     $_SESSION['flash_type'] = 'error';
-    header('Location: index.php');
+    
+    // Rediriger vers la page d'accueil en cas d'erreur
+    header('Location: /');
     exit;
 }
 ?>
